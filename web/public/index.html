@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#111318">
+    <title>Video Curator</title>
+    <link rel="stylesheet" href="/style.css">
+    <script defer src="/app.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="shell header-content">
+        <span class="brand"><span class="brand-mark" aria-hidden="true"></span>Video Curator</span>
+        <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer">YouTube Home</a>
+      </div>
+    </header>
+    <main class="shell">
+      <div class="intro">
+        <h1>Find something<br class="wide-only"> worth watching.</h1>
+        <p>Describe the videos you want. Open the matches on YouTube to watch in your own account.</p>
+      </div>
+      <div class="workspace">
+        <section class="panel" aria-labelledby="goal-heading">
+          <h2 id="goal-heading">Your viewing goal</h2>
+          <form id="curate">
+            <label for="goal">What do you want to see?</label>
+            <textarea id="goal" name="goal" minlength="3" maxlength="2000" rows="5" required placeholder="In-depth engineering walkthroughs with real demonstrations. Skip giveaways and exaggerated stunts."></textarea>
+            <label class="check"><input id="shorts" type="checkbox" checked> Hide Shorts</label>
+            <details id="links-details" open>
+              <summary>Candidate video links <span>Optional</span></summary>
+              <label class="sr-only" for="links">YouTube video links</label>
+              <textarea id="links" name="links" maxlength="6000" rows="3" placeholder="https://youtu.be/…"></textarea>
+              <p class="hint">Add up to five links, one per line.</p>
+            </details>
+            <fieldset id="provider-options" hidden>
+              <legend>Discovery and evaluation</legend>
+              <label class="check"><input id="use-ai" type="checkbox"> Evaluate videos with Gemini</label>
+              <p class="hint">Sends your goal and public video links to Google for this request.</p>
+              <label id="discovery-option" class="check" hidden><input id="discover" type="checkbox" checked disabled> Find candidates through YouTube search</label>
+            </fieldset>
+            <p id="config-status" class="hint" role="status">Checking provider configuration…</p>
+            <button id="submit" type="submit" disabled>Build watch queue</button>
+          </form>
+        </section>
+        <section class="panel results" id="results" aria-labelledby="queue-heading" aria-busy="false">
+          <h2 id="queue-heading">Watch queue</h2>
+          <p id="feedback" class="hint" role="status"></p>
+          <div id="empty" class="empty">
+            <span class="empty-icon" aria-hidden="true"></span>
+            <p>Your picks will appear here.</p>
+            <small>Add a viewing goal to get started.</small>
+          </div>
+          <ul id="videos" class="video-list" hidden></ul>
+          <div id="criteria-section" class="result-section" hidden>
+            <h3>What the AI looked for</h3>
+            <ul id="criteria"></ul>
+          </div>
+          <div id="search-section" class="result-section" hidden>
+            <h3>Explore on YouTube</h3>
+            <ul id="queries"></ul>
+          </div>
+        </section>
+      </div>
+      <footer>Videos play on YouTube. <a href="https://support.google.com/youtube/answer/16089387" target="_blank" rel="noopener noreferrer">How watches affect recommendations</a></footer>
+    </main>
+  </body>
+</html>

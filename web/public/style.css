@@ -1,0 +1,66 @@
+:root {
+  color-scheme: dark;
+  font-family: system-ui, -apple-system, sans-serif;
+  line-height: 1.55;
+  color: #f5f1eb;
+  background: #111318;
+  --muted: #b4b3be;
+  --line: #393941;
+  --surface: #1a1c24;
+  --accent: #ffad80;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; }
+h1, h2, h3, p { margin: 0; }
+a { color: var(--accent); text-underline-offset: 0.2em; }
+button, textarea, input { font: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.shell { width: min(100% - 3rem, 70rem); margin-inline: auto; }
+.site-header { border-bottom: 1px solid var(--line); }
+.header-content { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4.25rem; }
+.header-content a { color: var(--muted); font-size: 0.875rem; }
+.brand { display: inline-flex; align-items: center; gap: 0.6rem; font-weight: 700; }
+.brand-mark { display: inline-grid; place-items: center; width: 1.75rem; height: 1.75rem; border-radius: 0.5rem; background: var(--accent); }
+.brand-mark::before, .empty-icon::before { content: ''; border: 0.35rem solid transparent; border-right: 0; border-left: 0.54rem solid currentColor; margin-left: 0.13rem; }
+.brand-mark::before { color: #24140e; }
+.intro { padding-block: clamp(2.5rem, 6vw, 5rem) 2rem; }
+.intro h1 { font-size: clamp(2.5rem, 7vw, 5rem); line-height: 1.01; letter-spacing: -0.06em; }
+.intro p { color: var(--muted); max-width: 42ch; margin-top: 1rem; font-size: 1.08rem; }
+.workspace { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.22fr); gap: 1rem; align-items: start; }
+.panel { padding: clamp(1rem, 3vw, 1.5rem); border: 1px solid var(--line); border-radius: 1.1rem; background: var(--surface); min-width: 0; }
+.panel h2 { font-size: 1.25rem; letter-spacing: -0.02em; }
+form { display: grid; align-items: start; gap: 0.85rem; margin-top: 1.15rem; }
+label, legend, summary { font-size: 0.94rem; font-weight: 650; }
+textarea { display: block; width: 100%; min-width: 0; border: 1px solid #53515e; border-radius: 0.65rem; padding: 0.75rem; background: #111318; color: inherit; resize: vertical; }
+textarea::placeholder { color: #aaa7b3; }
+.check { display: flex; gap: 0.6rem; align-items: flex-start; }
+.check input { margin: 0.26rem 0 0; inline-size: 1.05rem; block-size: 1.05rem; accent-color: var(--accent); flex: none; }
+details, fieldset { padding: 0.7rem 0.75rem; border: 1px solid var(--line); border-radius: 0.65rem; margin: 0; min-inline-size: 0; }
+summary { cursor: pointer; }
+summary span { color: var(--muted); font-weight: 400; margin-inline-start: 0.3rem; }
+details textarea, .hint + .check { margin-block-start: 0.55rem; }
+.hint, .empty small { color: var(--muted); font-size: 0.88rem; }
+details p, fieldset p, .results > .hint { margin-block-start: 0.35rem; }
+button, .watch { border: 0; border-radius: 0.6rem; background: var(--accent); color: #27150d; font-weight: 750; padding: 0.65rem 1rem; text-decoration: none; justify-self: start; }
+button:enabled, .watch { cursor: pointer; }
+button:enabled:hover, .watch:hover { background: #ffc3a4; }
+button:disabled { opacity: 0.7; }
+.empty { display: grid; min-height: 17rem; place-content: center; justify-items: center; gap: 0.35rem; text-align: center; }
+.empty-icon { display: inline-grid; place-items: center; border: 1px solid #63504c; border-radius: 0.7rem; width: 2.5rem; height: 2.5rem; color: var(--accent); margin-bottom: 0.4rem; }
+.video-list, .result-section ul { list-style: none; padding: 0; margin: 0.65rem 0 0; }
+.video-list li, .result-section { border-top: 1px solid var(--line); margin-block-start: 0.8rem; padding-block-start: 0.8rem; }
+.video-list h3, .result-section h3 { font-size: 1rem; overflow-wrap: anywhere; }
+.video-list p, .result-section li { overflow-wrap: anywhere; }
+.video-list p { margin-block-start: 0.3rem; }
+.watch { display: inline-block; margin-block-start: 0.75rem; font-size: 0.88rem; }
+.result-section li + li { margin-top: 0.35rem; }
+footer { padding-block: 1.75rem; color: var(--muted); font-size: 0.875rem; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media (max-width: 46rem) {
+  .shell { width: min(100% - 2rem, 70rem); }
+  .workspace { grid-template-columns: 1fr; }
+  .wide-only { display: none; }
+}

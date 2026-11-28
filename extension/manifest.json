@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "YouTube Video Curator",
+  "version": "0.1.0",
+  "description": "Save video examples for a personalized YouTube Home feed.",
+  "permissions": ["storage"],
+  "action": {
+    "default_title": "YouTube Video Curator",
+    "default_popup": "popup.html"
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  }
+}

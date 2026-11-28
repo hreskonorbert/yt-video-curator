@@ -1,23 +1,11 @@
 # Project Conventions
 
-<!-- Capture conventions demonstrated by the repository or explicitly adopted by the team. -->
+## Structure
 
-## Naming and structure
+`extension/` is the unpacked extension root and contains its manifest and static assets. Keep research in `docs/` and planning in `tasks/`. Update agent memory when implementation changes these boundaries.
 
-<!-- File, module, symbol, and directory conventions. -->
+`web/` is the dependency-free Node service and `web/public/` holds its browser assets. Use `compose.yaml` for a Git-linked or local checkout and `compose.coolify.yaml` for Coolify’s paste editor. Keep their runtime settings aligned. Set local configuration with `.env.example` and keep real provider keys in environment variables.
 
-## Implementation patterns
+## Verification
 
-<!-- Preferred patterns and nearby examples to copy. -->
-
-## Error handling and logging
-
-<!-- Expected behavior and prohibited practices. -->
-
-## Testing
-
-<!-- Test locations, naming, fixtures, and expectations. -->
-
-## Commands
-
-<!-- Supported setup, build, lint, test, and run commands with their source of truth. -->
+Follow [README](../../README.md) to load and smoke-test the extension. Run `node --test` to check behavior in the dependency-free modules. [Template CI](../../.github/workflows/validate-agent-template.yml) checks repository agent files. The extension has no build command.

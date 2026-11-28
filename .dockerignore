@@ -1,0 +1,10 @@
+**
+!Dockerfile
+!web/
+!web/*.mjs
+!web/public/
+!web/public/index.html
+!web/public/app.js
+!web/public/style.css
+!extension/
+!extension/video-link.mjs

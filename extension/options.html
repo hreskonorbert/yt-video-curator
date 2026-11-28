@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Curator preferences</title>
+    <link rel="stylesheet" href="options.css">
+    <script type="module" src="options.mjs"></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Curator preferences</h1>
+        <p>Saved in this browser. <a href="preview.html">Try the sample feed</a>.</p>
+      </header>
+      <section aria-labelledby="format-heading">
+        <h2 id="format-heading">Feed format</h2>
+        <label class="checkbox"><input id="hide-shorts" type="checkbox" disabled> Hide Shorts on Home</label>
+      </section>
+      <section aria-labelledby="example-heading">
+        <h2 id="example-heading">Add an example</h2>
+        <p>Save the same video again to change its preference. Leave the title blank to keep an existing title.</p>
+        <form id="example-form">
+          <label>Video link<input name="link" type="text" inputmode="url" maxlength="2048" required placeholder="https://youtu.be/…"></label>
+          <label>Video title (optional)<input name="title" type="text" maxlength="200"></label>
+          <label>Preference
+            <select name="direction">
+              <option value="more">Show me more like this</option>
+              <option value="less">Show me less like this</option>
+            </select>
+          </label>
+          <button type="submit" disabled>Save example</button>
+        </form>
+        <p id="status" role="status"></p>
+      </section>
+      <div class="examples">
+        <section aria-labelledby="more-heading">
+          <h2 id="more-heading">More like these</h2>
+          <p id="more-empty">No examples saved.</p>
+          <ul id="more-list" aria-label="Videos to see more of"></ul>
+        </section>
+        <section aria-labelledby="less-heading">
+          <h2 id="less-heading">Less like these</h2>
+          <p id="less-empty">No examples saved.</p>
+          <ul id="less-list" aria-label="Videos to see less of"></ul>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>

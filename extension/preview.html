@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Curator sample feed</title>
+    <link rel="stylesheet" href="options.css">
+    <link rel="stylesheet" href="preview.css">
+    <script type="module" src="preview.mjs"></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <a href="options.html">Curator preferences</a>
+        <h1>Sample feed</h1>
+        <p>Test your preferences on example recommendations before filtering your YouTube Home feed.</p>
+      </header>
+      <section aria-label="Preview settings">
+        <div class="settings">
+          <label>Examples
+            <select id="profile" disabled>
+              <option value="documentaries">Prefer documentaries</option>
+              <option value="stunts">Prefer stunt videos</option>
+              <option value="saved">My saved examples</option>
+            </select>
+          </label>
+          <label class="checkbox"><input id="preview-shorts" type="checkbox" disabled> Hide Shorts in this test</label>
+        </div>
+        <div class="actions">
+          <button id="preview" type="button" disabled>Preview</button>
+          <button id="apply" type="button" disabled>Apply Shorts filter</button>
+          <button id="reveal" type="button" disabled>Reveal all</button>
+          <button id="compare-ai" type="button" disabled>Compare with on-device AI</button>
+        </div>
+        <p id="feed-status" role="status">Loading preferences…</p>
+        <p id="model-status" role="status"></p>
+        <p id="pending" hidden></p>
+      </section>
+      <section id="matches" aria-labelledby="matches-heading" hidden>
+        <h2 id="matches-heading">More like your examples</h2>
+        <ul id="match-list"></ul>
+        <p id="no-matches" hidden>No strong matches in this batch.</p>
+      </section>
+      <section aria-labelledby="feed-heading">
+        <h2 id="feed-heading">Recommendations</h2>
+        <ul id="feed" class="feed"></ul>
+        <button id="load-more" type="button" disabled>Load more sample cards</button>
+      </section>
+    </main>
+  </body>
+</html>

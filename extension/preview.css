@@ -1,0 +1,46 @@
+.settings,
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 0.75rem;
+}
+
+.actions,
+#load-more {
+  margin-top: 0.75rem;
+}
+
+.feed {
+  margin-top: 0.75rem;
+}
+
+.feed > li {
+  display: block;
+  margin: 0;
+  padding: 0.65rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.feed > [hidden] {
+  display: none;
+}
+
+.feed > li p,
+#match-list li {
+  overflow-wrap: anywhere;
+}
+
+.feed > li > ul {
+  padding-inline-start: 1.5rem;
+  list-style: disc;
+}
+
+.feed > li > ul li {
+  display: list-item;
+}
+
+.decision {
+  font-size: 0.875rem;
+  color: color-mix(in srgb, CanvasText 78%, Canvas);
+}

@@ -1,0 +1,88 @@
+:root {
+  color-scheme: light dark;
+  font: 1rem/1.5 system-ui, sans-serif;
+  color: CanvasText;
+  background: Canvas;
+  --line: color-mix(in srgb, CanvasText 22%, Canvas);
+}
+
+main {
+  width: min(100% - 2rem, 44rem);
+  margin: 2rem auto;
+}
+
+h1, h2, p {
+  margin: 0;
+}
+
+h2 {
+  font-size: 1.125rem;
+}
+
+header, section {
+  margin-bottom: 1rem;
+}
+
+section {
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+}
+
+form, .examples {
+  display: grid;
+  gap: 0.75rem;
+}
+
+form, section > label, section > p {
+  margin-top: 0.5rem;
+}
+
+label {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.checkbox {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+input, select, button {
+  font: inherit;
+}
+
+input:not([type="checkbox"]), select, button {
+  border: 1px solid var(--line);
+  border-radius: 0.375rem;
+  padding: 0.375rem 0.625rem;
+}
+
+button {
+  justify-self: start;
+}
+
+ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+li {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+li a {
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 39rem) {
+  .examples {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

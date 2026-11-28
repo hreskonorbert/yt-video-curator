@@ -1,53 +1,64 @@
-# AI Project Template
+# YouTube Video Curator
 
-A technology-, model-, and OS-agnostic starting point for projects developed with any coding agent. It provides shared agent instructions, focused reusable skills, durable project-memory templates, and lightweight setup checks without choosing a programming language, framework, operating system, or agent product.
+Video Curator is a private website that turns a written viewing goal into a filtered watch queue. It can evaluate the content of public videos with Gemini and opens selected videos in your signed-in YouTube browser session. The [feed-tuning plan](tasks/feed-tuning.md) describes how real watches can influence Home.
 
-## Create a project
+## Paste Compose into Coolify
 
-1. On GitHub, mark this repository as a template and choose **Use this template** for each new project.
-2. Clone the newly created repository, not this template repository.
-3. Replace the `<!-- Project name. -->` placeholder under `## Name` in `PROJECT.md`.
-4. Complete `PROJECT.md`, then add or scaffold the actual application.
-5. When the repo still has only the baseline skills, the agent should ask what kind of project this is, search online for well-established matching skills, and vendor those that fit. Follow **Project skills** in `AGENTS.md`. Never invent a skill; reuse existing ones only.
-6. After the repository contains enough implementation to inspect, ask the coding agent in use to refresh project memory. Follow the **Project memory refresh** section in `AGENTS.md`. You can also ask it to review skills again as the codebase changes.
+1. Push the project changes to the `main` branch on GitHub.
+2. In Coolify, create a **Docker Compose Empty** resource. Paste the entire contents of [compose.coolify.yaml](compose.coolify.yaml) and save. This file builds directly from the public GitHub repository.
+3. Set the required `APP_PASSWORD` environment variable. Pick a unique password of at least 16 characters. The default username is `curator`. Set `GEMINI_API_KEY` for video evaluation and `YOUTUBE_API_KEY` for automatic discovery if you want those features.
+4. Set the `curator` service’s domain to a value such as `https://curator.example.com:3000`, point its DNS to the VPS, and deploy. Visitors use the HTTPS URL without the port suffix.
 
-The refresh reviews the codebase, architecture, conventions, current state, decisions, and lessons learned, then updates only the relevant files in `docs/agents/` with verified, durable facts. It will not invent decisions or lessons when the evidence is absent.
+After future pushes, redeploy the same service to build the latest `main`. The pasted resource has no Git push trigger. For automatic deployments or a private repository, use the Git-linked application setup below. [Coolify Docker Compose options](https://coolify.io/docs/applications/builds/docker-compose).
 
-## Agent-skill baseline
+## Deploy from Git in Coolify
 
-The template vendors five broadly useful workflows from [Superpowers](https://github.com/obra/superpowers) at upstream commit [`b36e0829c6d0140e93cfef2ca599b1b07d4a7797`](https://github.com/obra/superpowers/commit/b36e0829c6d0140e93cfef2ca599b1b07d4a7797) (v6.3.0, MIT): test-driven development, systematic debugging, completion verification, and giving and receiving code review. It also vendors `spec-driven-development`, `planning-and-task-breakdown`, `context-engineering`, `incremental-implementation`, and `git-workflow-and-versioning` from [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) at [`d2c37ef6225dd8726cdd369a8030307f48592d26`](https://github.com/addyosmani/agent-skills/commit/d2c37ef6225dd8726cdd369a8030307f48592d26), plus the matching shared Definition of Done reference. Together, they cover requirements, planning, focused context, incremental delivery, and version-control discipline. For explicit security work, it vendors stack-agnostic `security-threat-model` from [openai/skills](https://github.com/openai/skills) at [`49f948faa9258a0c61caceaf225e179651397431`](https://github.com/openai/skills/commit/49f948faa9258a0c61caceaf225e179651397431). The deliberately small baseline keeps day-to-day pairing lightweight and self-contained; the template itself remains domain- and technology-neutral. The included source files and references are retained under `.agents/`; update them only by reviewing and vendoring a newer upstream release.
+1. Create an application from this Git repository and choose the **Docker Compose** build pack. Use the repository root as the base directory and `compose.yaml` as the Compose file.
+2. Set `APP_PASSWORD` in the application's environment variables. The server requires at least 16 characters. Use a unique generated password such as the output of `openssl rand -hex 24`. The default username is `curator`.
+3. Set `GEMINI_API_KEY` to enable video analysis and AI-generated search queries. Add `YOUTUBE_API_KEY` from a Google Cloud project with YouTube Data API v3 enabled for automatic candidate discovery. With only Gemini configured, paste candidate links or open the generated searches. A manual queue is available without provider keys.
+4. For the `curator` service, set a domain such as `https://curator.example.com:3000` and point that domain's DNS to your VPS. Coolify uses `3000` as the **internal container port** and serves HTTPS at `https://curator.example.com`. The Compose file leaves the host port unpublished. Deploy and sign in with the app credentials. [Coolify Docker Compose guide](https://coolify.io/docs/applications/builds/docker-compose).
 
-In a project created from this template, ask the agent to follow **Project skills** in `AGENTS.md`: it should ask what the project is, search for well-established public skills, and vendor matches. Ask it again when the stack or codebase changes. Never invent a skill.
+Provider keys stay on the server. Set them in Coolify instead of committing `.env`. The app has no database or persistent volume. The goal stays in browser storage, and the queue lasts for the current page session. Each AI run is opt-in and analyzes up to five public videos. Automatic discovery uses the first suggested search, and all suggested searches are available as links.
 
-## Requirements
+YouTube serves playback after you click **Watch on YouTube**. The VPS handles the queue and does not handle your YouTube credentials. Gemini analysis is limited to public videos and is subject to provider quotas and charges. With **Hide Shorts** enabled, AI results with uncertain format stay out of the queue. Manual mode can identify `/shorts/` links only. [Gemini video input](https://aistudio.google.com/docs/video-understanding#youtube).
 
-The template itself has no language, framework, agent-CLI, or OS-specific tooling dependencies. Windows, macOS, and Linux can use it without bash, perl, or a product-specific CLI.
+## Run locally
 
-## Project memory
-
-Ask the coding agent in use to refresh project memory after meaningful structural changes, completed investigations, releases, or changes in project direction—not on every commit. The workflow lives in `AGENTS.md`.
-
-Project memory is version-controlled documentation, not a substitute for source code or tests. Leave unknown sections blank rather than allowing an agent to guess.
-
-## Structure
-
-```text
-.
-├── AGENTS.md                  Shared instructions for any coding agent
-├── PROJECT.md                 Human-owned project brief
-├── .agents/skills/            Reusable, focused agent workflows
-├── docs/agents/               Evidence-based durable project memory
-└── .github/workflows/          Automated template validation
+```sh
+cp .env.example .env
+# Set APP_PASSWORD in .env, and add provider keys if wanted.
+HOST=127.0.0.1 node --env-file=.env web/server.mjs
 ```
 
-## Design principles
+Open `http://127.0.0.1:3000`. Node.js 22 or newer works locally and the container uses Node.js 24. Alternatively, run the Compose service with a loopback port for development.
 
-- Keep the foundation technology-neutral, model-agnostic, and OS-agnostic.
-- Discover commands and conventions from each real project.
-- Keep preferences in `AGENTS.md`, workflows in skills, and verified facts in `docs/agents/`.
-- Keep the template free of domain- and technology-specific skills; add them only in projects that need them, and only by vendoring existing established skills.
-- Keep project memory concise, current, and evidence-based.
+```sh
+docker compose run --rm --build -p 127.0.0.1:3000:3000 curator
+```
 
-## Maintenance
+Run `node --test` for the server, provider contract, and extension tests. The service health endpoint is `/healthz`.
 
-After changing the template's agent setup, follow **Template validation** in `AGENTS.md`, or rely on GitHub Actions. The workflow checks required files, skill frontmatter, and placeholders on pushes and pull requests.
+## Earlier browser extension prototype
+
+1. Open `chrome://extensions` in desktop Chrome.
+2. Turn on **Developer mode**, select **Load unpacked**, and choose this repository’s `extension/` directory.
+3. Open **YouTube Video Curator** from the toolbar’s Extensions menu and select **Curator preferences**.
+4. Paste a YouTube video link and choose **Show me more like this** or **Show me less like this**. Add a title if you want a label in the list. Save the same video with a different preference to move it.
+5. Set **Hide Shorts on Home** to initialize the Shorts toggle in the sample feed.
+
+Examples and the Shorts preference are saved in this browser. The extension uses the storage permission and has no access to YouTube pages. There is no install step, build step, account, or API key.
+
+## Try the sample feed
+
+1. Select **Try the sample feed** in the extension popup. Choose **Prefer documentaries**, **Prefer stunt videos**, or **My saved examples**.
+2. Select **Preview**. Switch between the sample preferences to see which recommendations move into or out of the suggestions list. Saved examples need a title or matching synthetic metadata. Link-only examples without either are listed as pending.
+3. Turn on **Hide Shorts in this test**, then choose **Apply Shorts filter**. New sample cards loaded with **Load more sample cards** follow the active filter. **Reveal all** restores every card and returns to preview. A 28-second regular upload stays visible throughout.
+4. On supported Chrome devices, **Compare with on-device AI** tries the built-in model after an explicit click. Chrome may download its model. Title matching is available without it. Only the explicit Shorts control can hide sample cards. [Chrome Prompt API](https://developer.chrome.com/docs/ai/prompt-api).
+
+## Project documents
+
+- [Project brief](PROJECT.md)
+- [Platform, RPA, and model research](docs/research.md)
+- [Implementation plan](tasks/plan.md)
+- [Implementation checklist](tasks/todo.md)
+- [Current project state](docs/agents/current-state.md)

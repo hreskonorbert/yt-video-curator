@@ -1,0 +1,16 @@
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+*.local
+
+# Agent and editor scratch data
+.codex-log/
+.cursor/index/
+work/
+
+# Common operating-system files
+.DS_Store
+Thumbs.db
+
+# Add technology-specific generated files after initializing the project.

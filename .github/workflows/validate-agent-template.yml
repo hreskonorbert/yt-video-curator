@@ -1,0 +1,61 @@
+name: Validate agent template
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v5
+      - name: Validate agent setup
+        run: |
+          set -eu
+          failed=0
+
+          required_files='AGENTS.md
+          PROJECT.md
+          docs/agents/codebase-map.md
+          docs/agents/architecture.md
+          docs/agents/conventions.md
+          docs/agents/decisions.md
+          docs/agents/lessons-learned.md
+          docs/agents/current-state.md'
+
+          for relative_path in $required_files; do
+            if [ ! -f "$relative_path" ]; then
+              echo "Missing: $relative_path" >&2
+              failed=1
+            fi
+          done
+
+          for skill_file in .agents/skills/*/SKILL.md; do
+            if [ ! -f "$skill_file" ]; then
+              echo "No skills found under .agents/skills." >&2
+              failed=1
+              break
+            fi
+            if ! sed -n '1,8p' "$skill_file" | grep -q '^name: '; then
+              echo "Missing skill name: $skill_file" >&2
+              failed=1
+            fi
+            if ! sed -n '1,8p' "$skill_file" | grep -q '^description: '; then
+              echo "Missing skill description: $skill_file" >&2
+              failed=1
+            fi
+            if grep -q '\[TODO' "$skill_file"; then
+              echo "Unresolved skill placeholder: $skill_file" >&2
+              failed=1
+            fi
+          done
+
+          if [ "$failed" -ne 0 ]; then
+            exit 1
+          fi
+
+          echo "Agent template validation passed."
